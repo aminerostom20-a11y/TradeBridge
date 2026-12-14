@@ -1,6 +1,7 @@
 from docx import Document
 from pathlib import Path
 import re
+Path('.runtime').mkdir(exist_ok=True)
 d=Document(next(Path('../../00_PROJECT_DOCUMENTS').glob('*.docx')))
 def rows(i):
  return [[c.text for c in r.cells] for r in d.tables[i].rows[1:]]
@@ -29,6 +30,6 @@ for (paths,access),mod in zip(rows(3),'user product user order order order produ
   for verb in verbs.split('/'):add('§6',verb+' '+route+' • '+access,mod,'Gateway integration T02–T13')
 for rule in 'Product comparison|Shopping policies|Own order status|Sales from queries|Low stock|Bilingual draft for review|Versioned public and admin FAQ|Indexed keywords|Allowlisted reads|Minimal model input|Sources and observation time|Selected language and translation actions|Stable IDs, amounts and status|Reviewed catalogue and labelled drafts|Server role and ownership|Untrusted knowledge and questions|Sensitive data excluded|Read only|Input, tool, token and time budgets|Rate limiting|Redacted logs|Missing evidence|FAQ fallback independent of checkout|Mock tests and live provider'.split('|'):
  add('§7',rule,'assistant','T12–T13 and review')
-Path('docs/Requirements.md').write_text('# Requirements and verification\n\n'+table(['Source','Requirement','Implementation','Verification','Evidence','Status'],out),encoding='utf8')
-Path('docs/API.md').write_text('# Public API\n\nGateway http://localhost:7000. JSON responses contain code, message, data and traceId. Protected requests use Authorization Bearer JWT. Checkout requires Idempotency-Key.\n\n'+table(['Route','Access'],rows(3))+'\n\n## Responsibilities\n\n'+table(['Module','Data and function','Port'],rows(2)),encoding='utf8')
+Path('.runtime/Requirements-plan.md').write_text('# Requirements and verification\n\n'+table(['Source','Requirement','Implementation','Verification','Evidence','Status'],out),encoding='utf8')
+Path('.runtime/API-plan.md').write_text('# Public API\n\nGateway http://localhost:7000. JSON responses contain code, message, data and traceId. Protected requests use Authorization Bearer JWT. Checkout requires Idempotency-Key.\n\n'+table(['Route','Access'],rows(3))+'\n\n## Responsibilities\n\n'+table(['Module','Data and function','Port'],rows(2)),encoding='utf8')
 print(len(out),'items')
