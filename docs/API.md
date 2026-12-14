@@ -76,7 +76,7 @@ Category keys are paper, writing, tech and tools. The image key selects a local 
 {"message":"Compare headphones and mouse","locale":"en","session":"","offline":false}
 ```
 
-An empty session starts a conversation. Reuse its returned session ID for subsequent questions under the same account and role. Locale can be en or zh-CN. Responses include mode, generated text, retrieved facts, source, observation time, language and a draft flag. In demo mode `offline` simulates a provider timeout. The assistant has read access only. Internal service routes are outside the web API.
+An empty session starts a conversation. Standalone greetings, small talk and help requests return SOCIAL with localized text. These replies work without Gemini, have no business source and support the translation button. A greeting followed by a store question uses the normal business rules. MISSING includes a request for clarification. Reuse its returned session ID for subsequent questions under the same account and role. Locale can be en or zh-CN. Responses include mode, generated text, retrieved facts, source, observation time, language and a draft flag. In demo mode `offline` simulates a provider timeout. The assistant has read access only. Internal service routes are outside the web API.
 
 ## Response codes
 

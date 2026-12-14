@@ -18,6 +18,10 @@ Phase 8. The integrated suite ran at 5b3321c. It verified 20 concurrent checkout
 
 Phase 9. Captured the browser session, added English and Chinese captions and prepared 12 slides with sources. The independent checkout directory at 2bc9a22 contained no prior runtime, database or build output. Maven, npm, the startup checks and separately timed fixture assertions passed. The outer output capture delayed a duplicate check until shutdown. See Evidence.md. Restored the original stack and confirmed the 40-item limit, 1,800-second expiry and all 28 visible test orders. A different operator still needs to reproduce the launcher for T14.
 
+## Chat follow-up · 14 December 2026
+
+Standalone greetings previously went through catalogue lookup and returned MISSING. Conversation.java now recognizes common greetings, wellbeing questions, thanks, farewells and requests for help in both languages. The assistant answers locally after the role and conversation checks. Product and order requests still require store evidence, including when they start with a greeting. Unmatched questions invite clarification. Run node front-end/chat-check.mjs from the repository with the Chromium setup described in the README and a live Gemini connection.
+
 ## Course milestone crosswalk
 
 | Course milestone | Project phases and evidence |

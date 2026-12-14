@@ -35,11 +35,16 @@ public class ChatService {
         if(session==null||session.isEmpty()){
             session=id();db.update("insert into sessions(id,owner,role) values(?,?,?)",session,uid(),role);
         }else require(db.queryForObject("select count(*) from sessions where id=? and owner=? and role=?",Integer.class,session,uid(),role)==1,403,403);
+        String social=Conversation.reply(q,admin,zh);
+        long now=System.currentTimeMillis();
+        if(social!=null){
+            db.update("insert into audit(session_id,source_id,mode) values(?,?,?)",session,"","SOCIAL");
+            return ok(new Answer(session,"SOCIAL",social,"","",now,zh?"zh-CN":"en",false));
+        }
         var faq=data.faq(q,admin,zh);
         var fact=data.lookup(q,admin,zh,faq);
-        String source="",text="",facts="",mode="MISSING";
+        String source="",text=fact==null?Conversation.clarify(admin,zh):"",facts="",mode="MISSING";
         boolean draft=false;
-        long now=System.currentTimeMillis();
         if(fact!=null){
             try{
                 if(ask.offline()&&env.acceptsProfiles(Profiles.of("demo")))throw new java.net.http.HttpTimeoutException("Demo timeout");

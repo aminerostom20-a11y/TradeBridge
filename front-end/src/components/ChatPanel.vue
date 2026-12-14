@@ -30,11 +30,12 @@ function clear(){messages.value=[];session.value=''}
 <div class="question">{{r.translate?$t(r.language==='en'?'toEn':'toZh'):r.q}}</div>
 <div v-if="r.error" role="alert">{{$t(r.error)}} <button class="link" @click="ask(r.q,r.language)">{{$t('retry')}}</button></div>
 <div v-else-if="r.answer" class="answer">
-<b v-if="r.answer.mode!=='MISSING'">{{$t(r.answer.mode==='MODEL'?(r.answer.draft?'draft':r.translate?'translation':'model'):r.answer.mode==='VERIFIED'?'evidence':r.answer.mode==='LIMIT'?'limited':r.answer.mode==='CONFIG'?'configMissing':'faq')}}</b>
-<div>{{r.answer.text}}</div><div class="facts">{{r.answer.facts||$t('unknown')}}</div>
+<b v-if="!['SOCIAL','MISSING'].includes(r.answer.mode)">{{$t(r.answer.mode==='MODEL'?(r.answer.draft?'draft':r.translate?'translation':'model'):r.answer.mode==='VERIFIED'?'evidence':r.answer.mode==='LIMIT'?'limited':r.answer.mode==='CONFIG'?'configMissing':'faq')}}</b>
+<div v-if="r.answer.text">{{r.answer.text}}</div>
+<div v-if="r.answer.facts || !r.answer.text" class="facts">{{r.answer.facts||$t('unknown')}}</div>
 <small v-if="r.answer.source">{{$t('evidence')}} · {{r.answer.source}}<br>{{date(r.answer.observed)}}</small>
-<button v-if="r.answer.source" class="link" :disabled="busy" @click="ask(r.q,r.answer.language==='en'?'zh-CN':'en',true)"><Languages :size="14"/> {{$t(r.answer.language==='en'?'toZh':'toEn')}}</button>
-<button class="link" v-if="!['MODEL','VERIFIED'].includes(r.answer.mode)" @click="ask(r.q,r.language)">{{$t('retry')}}</button>
+<button v-if="r.answer.source || r.answer.mode==='SOCIAL'" class="link" :disabled="busy" @click="ask(r.q,r.answer.language==='en'?'zh-CN':'en',true)"><Languages :size="14"/> {{$t(r.answer.language==='en'?'toZh':'toEn')}}</button>
+<button class="link" v-if="['LIMIT','CONFIG','FAQ'].includes(r.answer.mode)" @click="ask(r.q,r.language)">{{$t('retry')}}</button>
 </div></div>
 <p v-if="busy">{{$t('typing')}}</p>
 </div>
