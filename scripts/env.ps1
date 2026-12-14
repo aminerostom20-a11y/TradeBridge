@@ -3,7 +3,7 @@ $repo=(Resolve-Path "$PSScriptRoot/..").Path
 Set-Location -LiteralPath $repo
 $env:JAVA_HOME=Split-Path (Split-Path (Get-Command javac.exe).Source)
 $java="$env:JAVA_HOME/bin/java.exe"
-if ((& $java -version 2>&1 | Out-String) -notmatch 'version "17\.') {throw 'Temurin 17 required on PATH'}
+if ((& $java --version | Out-String) -notmatch 'openjdk 17\.') {throw 'Temurin 17 required on PATH'}
 $state="$repo/.runtime"
 $null=New-Item -ItemType Directory -Force -Path $state,"$state/db"
 $env:PLAYWRIGHT_BROWSERS_PATH="$state/browsers"
