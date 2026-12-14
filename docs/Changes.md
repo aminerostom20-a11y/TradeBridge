@@ -1,0 +1,2 @@
+# Development record
+2026-12-14. Windows 11 x64, Temurin 17.0.21.1+2, Maven 3.9.9, Node 26.15.0, npm 11.21.3, Git 2.56.1, curl 8.23.0, Docker Linux 29.10.1 and Compose 5.8.1. Reused healthy Nacos 2.2.1. Redis 7.4.12 returned PONG. Ports available apart from Nacos. The Windows Python 3.15 launcher lacks its library and pip. Used bundled Python 3.12.16 with pip, Pillow, python-docx and python-pptx. Local setup uses Redis 6379, H2 9092 and no optional dashboard (8858). Default unpaid period 30 minutes. Gemini configuration present. Downloads scope matches original by SHA256.
