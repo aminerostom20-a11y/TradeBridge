@@ -1,7 +1,8 @@
-param([switch]$SkipBuild,[switch]$ServicesOnly)
+param([switch]$SkipBuild,[switch]$ServicesOnly,[string[]]$Restart)
 . "$PSScriptRoot/env.ps1"
 foreach($tool in 'docker','node','npm.cmd','curl.exe'){Get-Command $tool | Out-Null}
 if((docker version --format '{{.Server.Os}}') -ne 'linux'){throw 'Start Docker Desktop with Linux containers'}
+if(!$Restart){
 if(Get-ChildItem "$state/*.pid"){throw 'Run scripts/stop-all.ps1 first'}
 $occupied=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object {$_.Port -in 9092,8071,8072,8081,8091,8092,7000,5173}
 if($occupied){throw "Ports already in use: $($occupied.Port)"}
@@ -36,13 +37,16 @@ if(!$SkipBuild){
 }
 $h2="$env:USERPROFILE\.m2\repository\com\h2database\h2\2.1.214\h2-2.1.214.jar"
 if(!(Test-Path $h2)){throw 'Build first to resolve H2 2.1.214'}
+}
 $vm=@('-Xms32m','-Xmx192m','-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Dfile.encoding=UTF-8','-Djava.net.preferIPv4Stack=true')
+if(!$Restart){
 Start-Local h2 $java ($vm+@('-cp',('"' + $h2 + '"'),'org.h2.tools.Server','-tcp','-tcpPort','9092','-baseDir','.runtime/db','-ifNotExists'))
 for($k=0;$k -lt 30;$k++){
  if([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains 9092){break}
  Start-Sleep -Milliseconds 300
 }
 if($k -eq 30){throw 'H2 failed'}
+}
 $env:TB_SIGNING=Get-DemoKey signing
 $env:TB_INTERNAL=Get-DemoKey internal
 if(!$env:TB_PROFILES){$env:TB_PROFILES='demo,config'}
@@ -52,6 +56,12 @@ function Start-Module($module,$port){
  Start-Local $port $java ($vm+@('-jar',"$module/target/$module-1.0.jar","--server.port=$port","--spring.profiles.active=$env:TB_PROFILES"))
 }
 function Wait-Service($port){Wait-Url "$port" "http://127.0.0.1:$port/actuator/health" '"status":"UP"'}
+if($Restart){
+ $mapping=@{'8091'='service-order';'8081'='service-product';'8092'='service-assistant';'7000'='api-gateway';'8071'='service-user';'8072'='service-user'}
+ foreach($port in $Restart){Start-Module $mapping[$port] $port}
+ foreach($port in $Restart){Wait-Service $port}
+ return
+}
 Start-Module service-user 8071
 Start-Module service-product 8081
 Start-Module service-order 8091

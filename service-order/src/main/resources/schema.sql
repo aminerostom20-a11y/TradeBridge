@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS purchases(id VARCHAR(40) PRIMARY KEY, owner BIGINT, idem VARCHAR(100), digest VARCHAR(80), status VARCHAR(16),person CLOB,items CLOB,total DECIMAL(16,2),created BIGINT,expires BIGINT,trace VARCHAR(64),recovery BOOLEAN DEFAULT FALSE,error_code INT,UNIQUE(owner,idem));
+CREATE TABLE IF NOT EXISTS history(seq BIGINT AUTO_INCREMENT PRIMARY KEY,order_id VARCHAR(40),state VARCHAR(16),occurred BIGINT);
+CREATE TABLE IF NOT EXISTS payment(order_id VARCHAR(40) PRIMARY KEY,amount DECIMAL(16,2),paid BIGINT);
+CREATE TABLE IF NOT EXISTS cart(owner BIGINT,product BIGINT,quantity INT,PRIMARY KEY(owner,product));

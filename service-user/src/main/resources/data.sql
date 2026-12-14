@@ -1,0 +1,5 @@
+INSERT INTO account(name,email,pass,role) SELECT 'Amira','amira@tradebridge.test','$2b$12$n4AZPWvAMdYYuwIcqm1jmOMsWS2FlWIFIkuz77/LdIpfAKN.gILQe','CUSTOMER' WHERE NOT EXISTS (SELECT 1 FROM account WHERE email='amira@tradebridge.test');
+INSERT INTO address(owner,detail) SELECT id,'Room 108, Study Hall, Campus Road' FROM account WHERE email='amira@tradebridge.test' AND id NOT IN (SELECT owner FROM address);
+INSERT INTO account(name,email,pass,role) SELECT 'Leo','leo@tradebridge.test','$2b$12$6C5e2Uh2oOQ2mgK6wmA9AeIey8bKinoj4Hgln633Q0MAb0JdbGk0u','CUSTOMER' WHERE NOT EXISTS (SELECT 1 FROM account WHERE email='leo@tradebridge.test');
+INSERT INTO address(owner,detail) SELECT id,'Room 208, Study Hall, Campus Road' FROM account WHERE email='leo@tradebridge.test' AND id NOT IN (SELECT owner FROM address);
+INSERT INTO account(name,email,pass,role) SELECT 'Admin','admin@tradebridge.test','$2b$12$mWjg9N7gtRxydjciIo4B3.rpV1IaNl8iQT1CFF7jqRfBDqLH4kWJ.','ADMIN' WHERE NOT EXISTS (SELECT 1 FROM account WHERE email='admin@tradebridge.test');

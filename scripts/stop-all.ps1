@@ -1,5 +1,6 @@
+param([string[]]$Labels=@('ui','7000','8092','8091','8081','8072','8071','h2'))
 . "$PSScriptRoot/env.ps1"
-foreach($n in 'ui','7000','8092','8091','8081','8072','8071','h2'){
+foreach($n in $Labels){
  $file="$state/$n.pid"
  if(Test-Path $file){
   $idText,$ticks=(Get-Content $file).Split(' ')
