@@ -1,5 +1,5 @@
 # TradeBridge
-Architecture-Based Software Development  
+Architecture-Based Software Development
 mohamed amine rostom, 231091010
 
 TradeBridge is a bilingual office supply store. Customers can buy study supplies in English or Simplified Chinese. Store staff maintain the catalogue and dispatch paid orders. The assistant reads permitted records and cannot change them. Prices use CNY. The store simulates payments and shipping.
@@ -87,7 +87,13 @@ node front-end/node_modules/playwright/cli.js install chromium --only-shell
 .\scripts\qa.ps1
 ```
 
-Build commands are for a stopped stack. Start the application before qa.ps1. The launcher performs both builds automatically. Run the suite from the delivered Git checkout so it can identify the commit. See docs/API.md, docs/Design.md, docs/Requirements.md and docs/Changes.md for routes, service diagrams, verification and issue history.
+Build commands are for a stopped stack. Start the application before qa.ps1. The launcher performs both builds automatically. Run the suite from the delivered Git checkout so it can identify the commit. See [the API list](docs/API.md), [diagrams](docs/Design.md), [requirements](docs/Requirements.md), [acceptance results](docs/Test-report.md), [evidence](docs/Evidence.md) and [change history](docs/Changes.md). Use front-end/extra.mjs after QA for supplementary bilingual checkout, order translation and assistant checks. It expects an existing Amira order.
+
+Run smoke-check.ps1 in a second terminal once the storefront is ready. When capturing the launcher output, a parent terminal can remain attached to live child processes. Keep that window open until you stop the stack. Use separate browser sessions to keep both account and locale choices independent.
+
+## Demonstration files
+
+The presentation is in 06_PRESENTATION and the captioned recording, timing script and bilingual subtitles are in 07_DEMONSTRATION. The recorded walkthrough reads the existing evidence logs. To repeat capture in a disposable copy, run the full suite on fresh demo data, use the local Chromium installation described above, then run `node front-end/record.mjs` from the repository root. The script expects the local registry console. If its web UI prompts for login, supply NACOS_USER and NACOS_PASSWORD only in your shell. It creates demo transactions, temporarily changes project configuration and updates named screenshots, so preserve the previous evidence first. The working files are .runtime/screen.webm and .runtime/cues.jsonl. The delivered MP4 adds a subtitle strip below the captured viewport.
 
 ## Troubleshooting
 
