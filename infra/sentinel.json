@@ -1,0 +1,1 @@
+{"source":"service-order/Protection.java and service-assistant/ChatService.java","qps":{"order:checkout":24,"demo:flow":2,"assistant:reply":5},"circuit":{"exceptionRatio":0.5,"sampleMs":5000,"minRequests":{"demo:dependency":3,"order:checkout":10},"recoverySeconds":5}}

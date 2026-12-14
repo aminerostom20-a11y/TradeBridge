@@ -1,0 +1,57 @@
+import {api,base,version,login,sleep,checkout,assert,log,product} from './client.mjs'
+log(new Date().toISOString(),version)
+const [a,b,m]=await Promise.all([0,1,2].map(login))
+let pre=await fetch(base+'/orders',{method:'OPTIONS',headers:{Origin:'http://127.0.0.1:5173','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'Authorization,Content-Type,Idempotency-Key,X-Request-Id'}})
+assert(pre.ok&&pre.headers.get('access-control-allow-headers')?.toLowerCase().includes('idempotency-key'))
+await api('/orders',null,null,401)
+await api('/admin/orders',a,null,403)
+const mine=await api('/orders',a)
+assert(mine.data.length)
+await api('/orders/'+mine.data[0].orderId,b,null,404)
+log('T06 PASS port 7000 OPTIONS',pre.status,'missing 401, role 403, foreign order 404')
+const ports=new Set()
+for(let n=0;n<8;n++)ports.add((await api('/demo/lb',m)).data.port)
+assert.equal(ports.size,2)
+log('T07 PASS',...ports)
+let outcomes=[]
+for(let n=0;n<6;n++)outcomes.push(await api('/demo/protection?fail=true',m))
+log('Probe',outcomes.map(x=>x.data.circuit+' '+x.data.flow))
+assert(outcomes.some(x=>x.data.circuit==='FALLBACK')&&outcomes.some(x=>x.data.circuit==='CIRCUIT_OPEN')&&outcomes.some(x=>x.data.flow==='BLOCKED'))
+await sleep(5500)
+assert.equal((await api('/demo/protection',m)).data.circuit,'HEALTHY')
+const burst=await Promise.all(Array.from({length:36},()=>checkout(a,1,0,undefined,false,[400,429])))
+assert(burst.some(r=>r.http===429))
+log('T08 PASS checkout blockHandler',burst.filter(x=>x.http===429).length,'blocked. Circuit recovered. First fallback ms',outcomes[0].ms)
+let p=await product(3)
+const stock=qty=>api('/admin/stock/3',m,{stock:qty},200,'PUT')
+const counters=async()=>(await api('/demo/cache',m)).data
+await stock(p.stock)
+let before=await counters(),cold=await api('/products/3'),hot=await api('/products/3'),after=await counters()
+assert.equal(after.misses-before.misses,1)
+assert.equal(after.hits-before.hits,1)
+await api('/products/3?locale=zh-CN')
+await stock(p.stock+1)
+for(const lang of ['en','zh-CN'])assert.equal((await api('/products/3?locale='+lang)).data.stock,p.stock+1)
+await stock(p.stock)
+log('T09 PASS',before,after,'miss and hit ms',cold.ms,hot.ms)
+const cfg='http://127.0.0.1:8848/nacos/v1/cs/configs?dataId=tradebridge.properties&group=TRADEBRIDGE'
+const original=await (await fetch(cfg)).text()
+const setting=async()=>(await api('/store')).data
+const change=async content=>assert.equal(await(await fetch(cfg,{method:'POST',body:new URLSearchParams({content})})).text(),'true')
+async function waitFor(notice){
+ for(let i=0;i<25;i++){let s=await setting();if(s.notice===notice)return s;await sleep(850)}
+ throw new Error('Nacos refresh timed out')
+}
+let old=await setting()
+try{
+ await change('store.notice=Test refresh\ncheckout.maxItems=3\ncheckout.expirySeconds=3')
+ const fresh=await waitFor('Test refresh')
+ assert.equal(old.started,fresh.started)
+ assert.equal(fresh.maxItems,3)
+ await checkout(a,3,5,undefined,false,400)
+ const x=await checkout(a,3)
+ await sleep(6000)
+ assert.equal((await api('/orders/'+x.data.orderId,a)).data.status,'CANCELLED')
+ assert.equal((await product(3)).stock,p.stock)
+ log('T10 PASS',old,fresh,'expiry released stock')
+}finally{await change(original);await waitFor(old.notice)}
