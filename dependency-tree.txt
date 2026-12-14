@@ -1,0 +1,1 @@
+shop.tradebridge:tradebridge:pom:1.0

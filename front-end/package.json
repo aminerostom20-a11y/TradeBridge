@@ -1,0 +1,26 @@
+{
+  "name": "tradebridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "vue": "3.5.22",
+    "vue-router": "4.5.1",
+    "pinia": "3.0.3",
+    "axios": "^1.13.5",
+    "vue-i18n": "^11.1.12",
+    "lucide-vue-next": "0.545.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.21",
+    "@vitejs/plugin-vue": "5.2.4",
+    "typescript": "5.8.3",
+    "vue-tsc": "3.1.1",
+    "playwright": "^1.56.1",
+    "@types/node": "^24.0.0"
+  }
+}
