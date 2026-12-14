@@ -8,7 +8,7 @@ import {useI18n} from 'vue-i18n'
 const {locale}=useI18n()
 const s=useStore(),route=useRoute(),router=useRouter()
 const category=ref('all'),search=ref(''),page=ref(1),qty=ref(1),detail=ref<Product>()
-const results=computed(()=>s.products.filter(p=>(category.value==='all'||p.category===category.value)&&[p.en,p.zh,p.description,p.chinese].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())))
+const results=computed(()=>[...s.products.slice(1),...s.products.slice(0,1)].filter(p=>(category.value==='all'||p.category===category.value)&&[p.en,p.zh,p.description,p.chinese].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())))
 watch([search,category],()=>page.value=1)
 const jump=()=>document.getElementById('collection')?.scrollIntoView({behavior:'smooth'})
 function open(){if(route.params.id)s.run(async()=>{detail.value=await s.request('/products/'+route.params.id+'?locale='+locale.value)})}

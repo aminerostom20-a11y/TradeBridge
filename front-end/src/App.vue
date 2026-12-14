@@ -28,6 +28,6 @@ function retry(){router.go(0)}
 <div class="toast" role="status" v-if="s.toast">{{$t(s.toast)}}</div>
 <RouterView :key="$route.fullPath"/>
 </main>
-<footer class="wrap"><strong>TradeBridge</strong><span>{{$t('demo')}}</span></footer>
+<footer class="wrap"><strong>TradeBridge</strong><span>{{$t('demo')}}</span><a href="/assets/credits.txt" target="_blank" rel="noopener" class="link">{{$t('image')}} · Wikimedia Commons</a></footer>
 <ChatPanel :key="s.user?.id||0"/>
 </template>
