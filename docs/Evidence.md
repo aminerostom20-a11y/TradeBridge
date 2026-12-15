@@ -1,11 +1,15 @@
 # Evidence register
 
-**TradeBridge · 14 December 2026 · mohamed amine rostom · 231091010**
+**TradeBridge · 15 December 2026 · Mohamed Amine Rostom · 231091010**
 
 Files in this table are relative to 04_TESTING_AND_VERIFICATION or 05_SCREENSHOTS_AND_EVIDENCE. The full route and rule crosswalk is in Requirements.md. Asterisks group matching filenames.
 
 | Topic | Source of evidence | What to inspect |
 |---|---|---|
+| Featured products | nova-home.png, nova-feature2.png, nova-feature3.png, nova-phone*.png | Compare the three carousel states and the mobile view. |
+| New arrivals and saved items | arrivals.png, saved-en.png, saved-zh-CN.png | Check the 16 new listings and the saved-items page. |
+| Customer directory | customers.png, customer-search.png, mobile-*-admin-customers.png | The admin view can filter by name or ID. |
+| Video walkthrough | code-*.png, Media-checks.txt, Interface-checks.txt | Numbers on the code screenshots are seconds into the recording. |
 | First service startup | phase2.txt | The initial service-registration gate. |
 | Integrated build | reproduction.log, services.txt, Nacos.png | Maven and Vite, two user ports and all service names. |
 | Clean Git checkout | clean-checkout.log, clean-seed.txt | Fresh checkout revision, launcher output and pre-shutdown fixture assertions. |
@@ -27,6 +31,6 @@ Files in this table are relative to 04_TESTING_AND_VERIFICATION or 05_SCREENSHOT
 
 ## Provenance
 
-The core run used 5b3321c. The English and Chinese screenshots came from Chromium sessions on a local Windows installation. Live QA, video and browser tests ran sequentially, so their order counts differ. All customers and addresses are fictional. The launcher writes working logs and local keys into .runtime. Only selected evidence is distributed.
+The integration run used 5b3321c. Storefront.txt covers 6d1e332. The Nacos registry screenshot comes from the integration run. The store screenshots show the current storefront. The incorrect-login image uses a simulated 401 response for the form. The English and Chinese screenshots came from Chromium sessions on a local Windows installation. The capture sessions used different demo accounts, so their order counts differ. All customers and addresses are fictional. The launcher writes working logs and local keys into .runtime. Only selected evidence is distributed.
 
 On the fresh checkout, the parent shell retained redirected output while the child processes served the store. The standalone assertions in clean-seed.txt ran during that live window. A duplicate invocation queued by the outer capture script ran after the checkout was stopped and received a connection refusal. This explains the extra attempt. Use a second PowerShell window for checks while the store is running. No application edits were required.

@@ -106,7 +106,7 @@ Run smoke-check.ps1 in a second terminal once the storefront is ready. When capt
 
 ## Demonstration files
 
-The presentation is in 06_PRESENTATION and the captioned recording, timing script and bilingual subtitles are in 07_DEMONSTRATION. The recorded walkthrough reads the existing evidence logs. To repeat capture in a disposable copy, run the full suite on fresh demo data, use the local Chromium installation described above, then run `node front-end/record.mjs` from the repository root. The script expects the local registry console. If its web UI prompts for login, supply NACOS_USER and NACOS_PASSWORD only in your shell. It creates demo transactions, temporarily changes project configuration and updates named screenshots, so preserve the previous evidence first. The working files are .runtime/screen.webm and .runtime/cues.jsonl. The delivered MP4 adds a subtitle strip below the captured viewport.
+The presentation is in 06_PRESENTATION and the captioned recording, timing script and bilingual subtitles are in 07_DEMONSTRATION. The recorded walkthrough reads the existing evidence logs. To repeat capture in a disposable copy, run the full suite on fresh demo data, use the local Chromium installation described above, then run `node front-end/record.mjs` from the repository root. The script reads the Nacos service list from the supplied evidence and uses Mina Chen’s empty demo cart. It creates two simulated orders and temporarily changes the project checkout limit. It writes new screenshots to .runtime/shots, the raw capture to .runtime/screen.webm and timing information to .runtime/cues.jsonl and .runtime/trim. The delivered MP4 adds bilingual captions, a separate successful draft response and a return to the homepage.
 
 ## Troubleshooting
 

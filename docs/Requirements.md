@@ -1,10 +1,10 @@
 # TradeBridge requirements and evidence
 
-**mohamed amine rostom · 231091010 · 14 December 2026**
+**Mohamed Amine Rostom · 231091010 · 15 December 2026**
 
 The revised scope defines the 40 course checks, 14 acceptance tests and detailed transaction, UI, API and assistant rules. S1 refers to the bilingual course brief. Source paths start in 01_SOURCE_CODE/tradebridge. Look up logs in 04_TESTING_AND_VERIFICATION, images in 05_SCREENSHOTS_AND_EVIDENCE, slides in 06_PRESENTATION and timecodes in 07_DEMONSTRATION.
 
-PASS records a demonstrated result or a direct file review for design and documentation rules. Samples and untested variants are listed in Test-report.md. T14 includes an independent operator and remains NOT TESTED as a whole. R33 follows the explicit placeholder instruction. Replace [CLASS] before submission. R38 covers the presence of the assessment materials. Only the instructor can assess their quality.
+PASS records a demonstrated result or a direct file review for design and documentation rules. Samples and untested variants are listed in Test-report.md. T14 includes an independent operator and remains NOT TESTED as a whole. R38 covers the presence of the assessment materials. Only the instructor can assess their quality.
 
 ## Course requirements
 
@@ -14,7 +14,7 @@ PASS records a demonstrated result or a direct file review for design and docume
 | R02 S1 §3.2 | Core collaboration of at least two services | service-order | §4–5; T02 | order-traces.txt (User and Product) | PASS |
 | R03 S1 §3.2 | Real rules and state changes | service-product | §5; T03–T05 | business.txt + scripts/business.mjs + T04 and T05 | PASS |
 | R04 S1 §3.2 | One aggregate from multiple services | service-order | §5; T02 | order-en.png + business.txt | PASS |
-| R05 S1 §3.2 | At least three visible governance effects | api-gateway + service-order + service-product | §8, §10; T06–T10 | governance.txt + video 02:30–04:55 | PASS |
+| R05 S1 §3.2 | At least three visible governance effects | api-gateway + service-order + service-product | §8, §10; T06–T10 | governance.txt + video 02:30–04:49 | PASS |
 | R06 S1 §4.1 | Vue or React | front-end/src | §3; Vue 3 build and T11 | reproduction.log + package-lock.json | PASS |
 | R07 S1 §4.1 | Component structure and at least two views | front-end/src | §3; multiple customer/admin views, T11 | main.ts + qa.txt | PASS |
 | R08 S1 §4.1 | HTTP through gateway, show aggregate data | front-end/src | §3–6; T02, T06 | store.ts + qa.txt + order-zh-CN.png | PASS |
@@ -40,9 +40,9 @@ PASS records a demonstrated result or a direct file review for design and docume
 | R28 S1 §7.2 | Real recording; recommended 5–8 minutes | 07_DEMONSTRATION | §10; target 7:50 | TradeBridge.mp4 + Media-checks.txt | PASS |
 | R29 S1 §7.2 | Startup and Nacos registered instances in video | 07_DEMONSTRATION | §10 first segment; T01 | 00:20–00:40 + Nacos.png | PASS |
 | R30 S1 §7.2 | Login through complete business flow in UI | 07_DEMONSTRATION | §10 second segment; T02 | 00:40–02:22 + cancelled.png | PASS |
-| R31 S1 §7.2 | At least three governance effects in video | 07_DEMONSTRATION | §10 third segment; T06–T10 | 02:30–04:55 + governance.txt | PASS |
+| R31 S1 §7.2 | At least three governance effects in video | 07_DEMONSTRATION | §10 third segment; T06–T10 | 02:30–04:49 + governance.txt | PASS |
 | R32 S1 §7.2 | Core classes/methods code walkthrough | 07_DEMONSTRATION | §5, §10; align to final source | 06:10–07:20 + Narration.md | PASS |
-| R33 S1 §7.3 | 10–12-slide recommendation and title/background | 06_PRESENTATION | §10; slides 1–3 of 12 | Slides 1–3, [CLASS] reserved by brief | PASS |
+| R33 S1 §7.3 | 10–12-slide recommendation and title/background | 06_PRESENTATION | §10; slides 1–3 of 12 | Slides 1–3, name and student ID on the cover | PASS |
 | R34 S1 §7.3 | Architecture, decomposition, technologies/versions | 06_PRESENTATION | §10; slides 4–6 | Slides 4–6 + dependency trees | PASS |
 | R35 S1 §7.3 | Core flow/code and governance results | 06_PRESENTATION | §10; slides 7–9 | Slides 7–9 + T02–T10 | PASS |
 | R36 S1 §7.3 | Problems, summary/contributions, API/run appendix | 06_PRESENTATION | §10; slides 10–12 | Slides 10–12 + Changes.md | PASS |

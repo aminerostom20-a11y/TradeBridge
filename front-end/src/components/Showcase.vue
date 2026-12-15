@@ -71,7 +71,7 @@ function guard(e:MouseEvent){
 }
 </script>
 <template>
-<section ref="stage" v-if="slide" @keydown.left.prevent="cycle(-1)" @keydown.right.prevent="cycle(1)" :aria-label="$t('featured')" class="showcase" :class="['theme'+slide.i,{paused}]">
+<section ref="stage" v-if="slide" @keydown.left.prevent="cycle(-1)" @keydown.right.prevent="cycle(1)" :aria-label="$t('spotlight')" class="showcase" :class="['theme'+slide.i,{paused}]">
  <LightWaves :paused="paused"/>
  <div class="hero-copy">
   <p class="kicker"><AudioLines :size="20"/>{{s.settings.notice&&s.settings.notice!=='TradeBridge'?s.settings.notice:$t('spotlight')}}</p>

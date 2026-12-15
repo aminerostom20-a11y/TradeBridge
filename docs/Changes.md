@@ -4,7 +4,7 @@
 
 Added a green and sage storefront with a swipeable featured collection and pointer-responsive product photos. The carousel supports keyboard controls, a persistent pause setting and reduced motion. Added bilingual sorting, stock filtering, new arrivals, related products and locally saved items. Added 16 product listings and ten fictional customers using additive database scripts. The administrator directory hides benchmark accounts by default.
 
-The production frontend build and browser checks passed. All ten new logins worked. The gateway rejected unauthenticated and customer access to the directory. One simulated order reserved all 16 new listings. Cancelling the order restored all 16 quantities. See Storefront.txt and the nova screenshots in the distribution for the updated checks. The earlier presentation and narrated demo show the previous interface.
+The production frontend build and browser checks passed. All ten new logins worked. The gateway rejected unauthenticated and customer access to the directory. One simulated order reserved all 16 new listings. Cancelling the order restored all 16 quantities. See Storefront.txt and the nova screenshots in the distribution for the updated checks. The 12-slide presentation and the 7:50 bilingual walkthrough use the current storefront. Media-checks.txt records the two demonstration orders and file checksums.
 
 ## 14 December 2026
 

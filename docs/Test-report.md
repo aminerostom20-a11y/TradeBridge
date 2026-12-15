@@ -1,8 +1,14 @@
 # TradeBridge acceptance test report
 
-**14 December 2026 · mohamed amine rostom · 231091010**
+**15 December 2026 · Mohamed Amine Rostom · 231091010**
 
 The integration baseline is Git `5b3321c287806fa937af6e279d4b5fdf88c77965`. The fresh checkout uses `2bc9a22cf7651f7ec32d346c0a6363ae727c250d`, which adds documentation, presentation capture and browser checks. Application code, dependency locks and the launcher are identical. Times ending in Z are UTC. Local timestamps use China Standard Time (UTC+8).
+
+## Storefront verification
+
+The 15 December demonstration completed one CNY 69 order and cancelled another. The final production build passed. Chromium checked the homepage, New arrivals and the Orbit product page in both languages at 375 and 1440 pixels. All 12 combinations showed zero horizontal overflow and zero broken images. The motion test covered touch input, automatic rotation, pause persistence and reduced motion.
+
+Storefront.txt covers the catalogue expansion and customer directory. Interface-checks.txt records the browser checks. Media-checks.txt identifies the filmed orders. The integration results below retain their original test dates and revisions.
 
 ## Results
 
@@ -42,10 +48,10 @@ The gateway client measured end-to-end time with Node performance.now(). The obs
 
 ## Reproduction and limits
 
-A clean Git clone built the Maven modules and Vue bundle and passed the launcher checks. Before shutdown the separate fixture check confirmed three working logins, two addresses, 14 products with the expected edge cases and zero orders. A duplicated fixture check launched by the capture shell after shutdown could no longer connect. Evidence.md records this sequence. The original store was then restarted and retained 28 visible orders.
+For the baseline only, a clean Git clone built the Maven modules and Vue bundle and passed the launcher checks. Before shutdown the separate fixture check confirmed three working logins, two addresses, 14 products with the expected edge cases and zero orders. A duplicated fixture check launched by the capture shell after shutdown could no longer connect. Evidence.md records this sequence. The original store was then restarted and retained 28 visible orders.
 
 Run the launcher and tests from the source README. Preserve the existing evidence first because qa.ps1 writes files with the same names. Use the supplied reset command on a disposable demonstration copy before a full suite. The application tests use real H2, Redis, Nacos and service processes. The JUnit test uses a deterministic model substitute. Live provider responses vary with quota, availability and model changes. The failure simulation tests the fallback path without disconnecting the network.
 
-Browser automation covered Chromium at 375 and 1440 CSS pixels. The checks sampled state transitions across views. They do not establish every device, browser or error combination. The original recording and screenshots use several successive test runs, so totals vary by point in the demonstration. The application runs locally with demo profiles. Real payments, live shipping and production deployment are outside this scope.
+Browser automation covered Chromium at 375 and 1440 CSS pixels. The checks sampled state transitions across views. They do not establish every device, browser or error combination. The recording and screenshots span several demo sessions, so totals vary by point in the demonstration. The application runs locally with demo profiles. Real payments, live shipping and production deployment are outside this scope.
 
 To close T14, have another operator extract the complete delivery on a prepared Windows machine, follow only README.md, run the smoke command, sign in and check the seeded inventory. Record date, Git revision, command output and whether any edits were needed. Mark T14 PASS only after an independent run succeeds.
