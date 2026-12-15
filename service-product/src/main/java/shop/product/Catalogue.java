@@ -32,7 +32,7 @@ public class Catalogue {
     public void save(Product p,boolean create){
         require(p.price()!=null&&p.price().signum()>0&&p.price().scale()<=2&&p.price().compareTo(new BigDecimal("1000000"))<0&&p.stock()>=0&&p.stock()<1000000,400,400);
         field(p.en(),80);field(p.zh(),80);field(p.description(),600);field(p.chinese(),600);
-        require(Set.of("paper","writing","tech","tools").contains(field(p.category(),32))&&field(p.image(),80).matches("[a-z0-9-]+"),400,400);
+        require(Set.of("paper","writing","tech","tools","everyday").contains(field(p.category(),32))&&field(p.image(),80).matches("[a-z0-9-]+"),400,400);
         if(create)db.update("insert into product(en,zh,description,chinese,category,image,price,stock,active) values(?,?,?,?,?,?,?,?,?)",p.en(),p.zh(),p.description(),p.chinese(),p.category(),p.image(),p.price(),p.stock(),p.active());
         else require(db.update("update product set en=?,zh=?,description=?,chinese=?,category=?,image=?,price=?,active=?,updated=current_timestamp where id=?",p.en(),p.zh(),p.description(),p.chinese(),p.category(),p.image(),p.price(),p.active(),p.id())==1,404,404);
     }

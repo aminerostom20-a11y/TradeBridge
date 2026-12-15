@@ -16,7 +16,7 @@ import java.util.List;
 class Routes {
     @Bean RouteLocator services(RouteLocatorBuilder builder){
         return builder.routes()
-          .route("users",p->p.path("/api/auth/**","/api/me","/api/me/**").uri("lb://service-user"))
+          .route("users",p->p.path("/api/auth/**","/api/me","/api/me/**","/api/admin/customers").uri("lb://service-user"))
           .route("catalog",p->p.path("/api/products","/api/products/**","/api/admin/products","/api/admin/stock/**","/api/demo/cache").uri("lb://service-product"))
           .route("assistant",p->p.path("/api/chat/**").uri("lb://service-assistant"))
           .route("orders",p->p.path("/api/orders","/api/orders/**","/api/cart/**","/api/admin/orders","/api/admin/orders/**","/api/admin/summary","/api/store","/api/demo/**").uri("lb://service-order")).build();

@@ -4,6 +4,19 @@ mohamed amine rostom, 231091010
 
 TradeBridge is a bilingual office supply store. Customers can buy study supplies in English or Simplified Chinese. Store staff maintain the catalogue and dispatch paid orders. The assistant reads permitted records and cannot change them. Prices use CNY. The store simulates payments and shipping.
 
+## Storefront update · 15 December 2026
+
+Drag or swipe the featured photo, use the arrows, or let it advance automatically. Select the photo to open the product. The pause button remembers the setting on this browser. System reduced motion disables continuous effects by default. Move the pointer over a product for a closer look. The New arrivals page shows 16 additions. Saved items are stored separately for each account in this browser. Administrators can search Customers by name or ID and include benchmark accounts when needed.
+
+For a running demo with the sample stock, run these checks from the repository. Browser tests use Playwright Chromium. The optional order test creates and cancels one order for the first new customer and requires an empty cart.
+
+```powershell
+. ./scripts/env.ps1
+node front-end/store-test.mjs
+node front-end/motion-test.mjs
+node scripts/collection.mjs --order
+```
+
 ## Run on Windows 11
 
 Start Docker Desktop with Linux containers. Use PowerShell in the 01_SOURCE_CODE/tradebridge directory. Temurin 17 must be the first javac on PATH. The build needs Git, Node.js with npm, curl.exe and internet access for the initial dependency and image downloads. Maven Wrapper downloads Maven 3.9.9. Leave room for Docker, seven JVMs, Chromium and Node.
@@ -29,7 +42,7 @@ SkipBuild reuses local JARs and installed npm packages after a full build. Stop 
 .\scripts\start-all.ps1 -SkipBuild
 ```
 
-The reset takes the application offline and archives its databases under .runtime/db-<timestamp>. Retain the associated local .key files for those archives. It only clears the TradeBridge catalogue namespace in Redis. A fresh database creates two customers, an administrator, two addresses, 14 bilingual product records and five policy records. Product 6 starts with one unit, 7 is sold out and 14 is hidden. Orders start empty. Listings have demonstration prices.
+The reset takes the application offline and archives its databases under .runtime/db-<timestamp>. Retain the associated local .key files for those archives. It only clears the TradeBridge catalogue namespace in Redis. A fresh database creates 12 fictional customers, an administrator, 12 addresses, 30 bilingual product records and five policy records. Product 6 starts with one unit, 7 is sold out and 14 is hidden. Orders start empty. Listings have demonstration prices.
 
 ## Versions and ports
 

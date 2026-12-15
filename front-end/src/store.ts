@@ -6,7 +6,7 @@ import en from './locales/en.json'
 import zh from './locales/zh-CN.json'
 
 export const i18n=createI18n({legacy:false,locale:localStorage.lang==='zh-CN'?'zh-CN':'en',fallbackLocale:'en',messages:{en,'zh-CN':zh}})
-export const categories=['tech','paper','writing','tools']
+export const categories=['tech','paper','writing','tools','everyday']
 export type Product={id:number,en:string,zh:string,description:string,chinese:string,price:number,stock:number,image:string,category:string,active:boolean}
 export const money=(n:number)=>'¥'+Number(n).toLocaleString(i18n.global.locale.value,{minimumFractionDigits:2,maximumFractionDigits:2})
 export const date=(n:number)=>new Date(n).toLocaleString(i18n.global.locale.value,{dateStyle:'medium',timeStyle:'short'})
@@ -27,11 +27,22 @@ export const useStore=defineStore('store',()=>{
  const user=ref(JSON.parse(sessionStorage.account||'null')),admin=computed(()=>user.value?.role==='ADMIN')
  const products=ref<Product[]>([]),cart=ref<{productId:number,quantity:number}[]>([]),addresses=ref<any[]>([]),settings=ref<any>({})
  const count=computed(()=>cart.value.reduce((n,i)=>n+i.quantity,0))
+ const owner=computed(()=>'tb.favorites.'+(user.value?.id||'guest'))
+ const saved=ref<number[]>([])
+ function loadSaved(){
+  try{const a=JSON.parse(localStorage.getItem(owner.value)||'[]');saved.value=Array.isArray(a)?a:[]}
+  catch{saved.value=[]}
+ }
+ function favorite(id:number){
+  saved.value=saved.value.includes(id)?saved.value.filter(v=>v!==id):[...saved.value,id]
+  localStorage.setItem(owner.value,JSON.stringify(saved.value))
+ }
+ loadSaved()
  const error=ref(''),toast=ref(''),pending=ref(0)
  let timer:number
  function notify(k='saved'){toast.value=k;clearTimeout(timer);timer=window.setTimeout(()=>toast.value='',2500)}
- function logout(){sessionStorage.clear();user.value=null;cart.value=[];addresses.value=[];products.value=[]}
- function remember(person:any){user.value=person;sessionStorage.account=JSON.stringify(person)}
+ function logout(){sessionStorage.clear();user.value=null;loadSaved();cart.value=[];addresses.value=[];products.value=[]}
+ function remember(person:any){user.value=person;loadSaved();sessionStorage.account=JSON.stringify(person)}
  async function request(path:string,method='GET',data?:any,extra:Record<string,string>={}){
   const token=sessionStorage.token
   try{
@@ -56,5 +67,5 @@ export const useStore=defineStore('store',()=>{
  async function change(productId:number,quantity:number){
   cart.value=quantity>0?await request('/cart/items','PUT',{productId,quantity}):await request('/cart/items?productId='+productId,'DELETE')
  }
- return {user,admin,products,cart,addresses,count,error,toast,pending,settings,notify,logout,remember,request,run,catalog,load,change}
+ return {user,admin,saved,favorite,products,cart,addresses,count,error,toast,pending,settings,notify,logout,remember,request,run,catalog,load,change}
 })

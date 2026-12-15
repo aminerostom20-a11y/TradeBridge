@@ -51,6 +51,7 @@ These calls require the administrator role.
 | PUT /admin/products | Send the same fields with an existing ID. Use the stock endpoint for quantity changes. |
 | DELETE /admin/products?id=14 | Deactivate the listing. Historical orders retain their snapshots. |
 | PUT /admin/stock/{id} | `{"stock":12}` sets available units. Changes clear catalogue entries across languages. |
+| GET /admin/customers | List customer ID, name, active status, creation time and benchmark flag. Requires administrator access. Excludes addresses, emails and password hashes. |
 | GET /admin/orders | List visible store orders. |
 | POST /admin/orders/{id}/dispatch | PAID → SHIPPED. |
 | GET /admin/summary | Paid sales, order counts, dispatch backlog and low-stock records. |
@@ -59,7 +60,7 @@ These calls require the administrator role.
 {"id":0,"en":"Study headphones","zh":"学习耳机","description":"Adjustable headband.","chinese":"可调节头梁。","category":"tech","image":"6-2","price":325.00,"stock":8,"active":true}
 ```
 
-Category keys are paper, writing, tech and tools. The image key selects a local WebP file in front-end/public/assets/products.
+Category keys are paper, writing, tech, tools and everyday. The image key selects a local WebP file in front-end/public/assets/products.
 
 ## Assistant and diagnostics
 

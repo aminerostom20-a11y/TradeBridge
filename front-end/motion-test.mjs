@@ -1,0 +1,33 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch()
+const url='http://127.0.0.1:5173/'
+try{
+ const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:375,height:810}})
+ await p.goto(url)
+ const slide=p.locator('.slide-num').first()
+ await slide.waitFor()
+ const session=await p.context().newCDPSession(p)
+ const touch=(type,x)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:210}]:[]})
+ await touch('touchStart',290)
+ for(let x=280;x>=80;x-=10)await touch('touchMove',x)
+ await touch('touchEnd')
+ assert.equal(await slide.textContent(),'02')
+ await p.waitForTimeout(850)
+ await p.screenshot({path:'.runtime/nova-touch.png'})
+ await p.locator('.show-product').tap()
+ await p.waitForURL('**/product/*',{timeout:4000})
+ await p.goto(url)
+ await slide.waitFor()
+ await p.waitForTimeout(7000)
+ assert.equal(await slide.textContent(),'02')
+ await p.locator('.motion').tap()
+ await p.reload()
+ await p.locator('.showcase.paused').waitFor({timeout:4000})
+ assert.equal(await p.locator('.cut-in img').evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
+ await p.locator('.motion').tap()
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await p.locator('.showcase.paused').waitFor({timeout:4000})
+ assert.equal(await p.locator('.cut-in img').evaluate(el=>getComputedStyle(el).animationName),'none')
+ console.log('PASS swipe, tap, automatic rotation, paused on reload, reduced motion')
+}finally{await browser.close()}

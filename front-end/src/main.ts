@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createRouter,createWebHistory } from 'vue-router'
 import App from './App.vue'
+import Customers from './Customers.vue'
 import Shop from './Shop.vue'
 import Account from './Account.vue'
 import Cart from './Cart.vue'
@@ -10,9 +11,10 @@ import Admin from './Admin.vue'
 import Systems from './Systems.vue'
 import { i18n,useStore } from './store'
 import './style.css'
+import './theme.css'
 
 const router=createRouter({history:createWebHistory(),scrollBehavior:()=>({top:0}),routes:[
- {path:'/',component:Shop},{path:'/product/:id',component:Shop},
+ {path:'/',component:Shop},{path:'/new',component:Shop},{path:'/saved',component:Shop},{path:'/admin/customers',component:Customers},{path:'/product/:id',component:Shop},
  ...['login','register','profile'].map(path=>({path:'/'+path,component:Account})),
  {path:'/cart',component:Cart},{path:'/checkout',component:Cart},
  {path:'/orders/:id?',component:Orders},{path:'/admin/orders',component:Orders},

@@ -4,6 +4,7 @@ import {ref,onMounted,computed} from 'vue'
 import {Plus,RefreshCw,Trash2} from 'lucide-vue-next'
 import {categories,useStore,t,local,image,fallback,money,type Product} from './store'
 const s=useStore(),dashboard=useRoute().path==='/admin',summary=ref<any>(),edit=ref<Product>(),search=ref('')
+const imageOptions=computed(()=>[...new Map(s.products.map(p=>[p.image,p])).values()])
 const quantities=ref<Record<number,number>>({})
 const empty={id:0,en:'',zh:'',description:'',chinese:'',image:'6-2',price:1,stock:1,category:'tech',active:true}
 const filtered=computed(()=>s.products.filter(x=>(x.en+x.zh).toLowerCase().includes(search.value.toLowerCase())))
@@ -52,7 +53,7 @@ function hide(id:number){if(confirm(t('confirmHide')))s.run(async()=>{await s.re
 <div class="row"><label>{{$t('category')}}<select v-model="edit.category"><option v-for="c in categories" :key="c" :value="c">{{$t(c)}}</option></select></label>
 <label>{{$t('price')}} (¥)<input type="number" min="0.01" step="0.01" max="999999" required v-model.number="edit.price"></label>
 <label v-if="!edit.id">{{$t('available')}}<input type="number" min="0" required v-model.number="edit.stock"></label></div>
-<label>{{$t('image')}}<select v-model="edit.image"><option v-for="p in s.products.slice(0,14)" :key="p.image" :value="p.image">{{local(p)}}</option></select></label>
+<label>{{$t('image')}}<select v-model="edit.image"><option v-for="p in imageOptions" :key="p.image" :value="p.image">{{local(p)}}</option></select></label>
 <label class="tools"><input type="checkbox" v-model="edit.active">{{$t('active')}}</label>
 <p role="alert" v-if="s.error">{{$t(s.error)}}</p><button class="primary" :disabled="!!s.pending">{{$t('submit')}}</button>
 </form></div></template></template>

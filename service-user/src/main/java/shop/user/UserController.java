@@ -48,6 +48,14 @@ public class UserController {
     @PutMapping("/api/me/addresses") Result change(@RequestBody Address x){
         require(db.update("update address set detail=? where owner=? and id=?",field(x.detail(),255),uid(),x.id())==1,404,404);return addresses();
     }
+    @GetMapping("/api/admin/customers") Result customers(){
+        require("ADMIN".equals(identity.get().role()),403,403);
+        return ok(db.queryForList("""
+            select id, name, active, created,
+                case when email like 'bench-%@example.test' then true else false end as benchmark
+            from account where role='CUSTOMER' order by created desc, id desc
+            """));
+    }
     @GetMapping("/internal/customer/{address}") Person check(@PathVariable long address){
         var a=accounts.selectById(uid());profile(a);
         var list=db.queryForList("select detail from address where owner=? and id=?",String.class,uid(),address);
