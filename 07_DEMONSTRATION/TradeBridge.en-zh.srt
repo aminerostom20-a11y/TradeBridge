@@ -1,0 +1,235 @@
+﻿1
+00:00:00,000 --> 00:00:10,000
+TradeBridge sells study and office supplies in English and Chinese.
+TradeBridge 提供中英文办公及学习用品购物服务。
+
+2
+00:00:10,000 --> 00:00:20,000
+The gateway routes requests to four business services.
+网关将请求分发给四个业务服务。
+
+3
+00:00:20,000 --> 00:00:28,000
+The startup checks confirm that the gateway and both user instances are ready.
+启动检查确认网关和两个用户实例均已就绪。
+
+4
+00:00:28,000 --> 00:00:40,000
+The Nacos service list shows two healthy User instances.
+Nacos 显示各服务的健康实例，其中用户服务有两个实例。
+
+5
+00:00:40,000 --> 00:00:49,000
+Mina Chen signs in and opens New arrivals.
+顾客登录演示账户并浏览新品。
+
+6
+00:00:49,000 --> 00:00:57,000
+The catalogue supports search, categories and stock checks.
+顾客可以搜索商品、按类别筛选并查看库存。
+
+7
+00:00:57,000 --> 00:01:04,000
+The product page shows the current price in CNY.
+商品详情页显示当前人民币价格。
+
+8
+00:01:04,000 --> 00:01:11,000
+The cart records quantities against the signed-in account.
+购物车将商品数量保存到当前账户。
+
+9
+00:01:11,000 --> 00:01:18,000
+Checkout uses an address that belongs to this customer.
+结算时，系统校验收货地址是否属于当前顾客。
+
+10
+00:01:18,000 --> 00:01:27,000
+Order calls User and Product, reserves inventory and returns the total.
+订单服务调用用户和商品服务，预留库存并返回总价。
+
+11
+00:01:27,000 --> 00:01:34,000
+Simulated payment moves the order to Paid.
+模拟支付后，订单变为已付款。
+
+12
+00:01:34,000 --> 00:01:44,000
+The administrator reviews sales and opens the customer directory.
+管理员查看销售额、待发货订单和顾客账户。
+
+13
+00:01:44,000 --> 00:01:54,000
+Only a paid order can move to Shipped. Dispatch is simulated.
+只有已付款订单才能模拟发货。
+
+14
+00:01:54,000 --> 00:02:04,000
+The customer opens the shipped order and confirms receipt.
+顾客打开本人的订单并确认收货。
+
+15
+00:02:04,000 --> 00:02:15,000
+A separate order demonstrates cancellation before payment.
+另一笔订单用于演示付款前取消。
+
+16
+00:02:15,000 --> 00:02:22,000
+Cancellation releases the reservation exactly once.
+取消订单时，预留库存只释放一次。
+
+17
+00:02:22,000 --> 00:02:30,000
+The administrator can inspect the service controls.
+管理员可以查看服务治理功能。
+
+18
+00:02:30,000 --> 00:02:41,000
+The gateway returns HTTP 401 for an order request without a login.
+经 7000 端口匿名访问订单接口会返回 401。
+
+19
+00:02:41,000 --> 00:02:53,000
+The preflight succeeds. A customer cannot open the admin route or another order.
+预检通过，顾客无权访问管理接口或他人订单。
+
+20
+00:02:53,000 --> 00:03:06,000
+OpenFeign sends requests to both User instances.
+OpenFeign 通过服务发现调用两个用户实例。
+
+21
+00:03:06,000 --> 00:03:16,000
+The responses identify the two instances on ports 8071 and 8072.
+每次请求显示实际响应的服务端口。
+
+22
+00:03:16,000 --> 00:03:27,000
+Controlled failures trigger fallback and then open the circuit.
+受控故障先触发降级，随后触发熔断。
+
+23
+00:03:27,000 --> 00:03:37,000
+A new request succeeds after the five-second recovery window.
+五秒恢复窗口结束后，新请求成功。
+
+24
+00:03:37,000 --> 00:03:48,000
+The checkout burst test also reached the Sentinel block handler.
+结算突发请求测试也触发了 Sentinel 限流处理。
+
+25
+00:03:48,000 --> 00:04:00,000
+Two product reads show how the cache counters change.
+连续查询同一商品两次，观察缓存未命中和命中。
+
+26
+00:04:00,000 --> 00:04:10,000
+An inventory edit invalidates the English and Chinese entries.
+修改库存后，中英文缓存同时失效。
+
+27
+00:04:10,000 --> 00:04:20,000
+The order service reads its checkout limit from Nacos.
+订单服务从 Nacos 读取结算数量上限。
+
+28
+00:04:20,000 --> 00:04:30,000
+Nacos publishes the campus notice and lowers the checkout limit to 12.
+发布新的商店公告，并调低结算数量上限。
+
+29
+00:04:30,000 --> 00:04:40,000
+The limit falls to 12 while the server start time stays the same.
+配置值已更新，服务器启动时间保持不变。
+
+30
+00:04:40,000 --> 00:04:49,000
+The limit returns to 40 on the same running instance.
+恢复原始上限并刷新同一运行实例。
+
+31
+00:04:49,000 --> 00:04:58,000
+The customer can change language without changing the cart.
+切换语言时，购物车保持不变。
+
+32
+00:04:58,000 --> 00:05:07,000
+Simplified Chinese keeps the same item, quantity and price.
+切换为简体中文后，商品、数量和人民币价格不变。
+
+33
+00:05:07,000 --> 00:05:21,000
+The assistant compares two headphones and a mouse using product records.
+顾客助手根据商品资料进行对比，并标注信息来源。
+
+34
+00:05:21,000 --> 00:05:31,000
+The assistant only reads orders belonging to this account.
+助手仅读取当前账户本人的订单。
+
+35
+00:05:31,000 --> 00:05:41,000
+A customer request for private store figures is refused.
+顾客无权查看商店内部销售数据。
+
+36
+00:05:41,000 --> 00:05:52,000
+The admin assistant uses sales totals calculated by the order service.
+管理助手使用订单服务计算的销售额。
+
+37
+00:05:52,000 --> 00:06:02,000
+The assistant marks its bilingual product description for human review.
+双语商品文案仅为草稿，须由管理员审核。
+
+38
+00:06:02,000 --> 00:06:10,000
+A simulated timeout returns a clearly labelled FAQ answer.
+模拟模型超时后，助手明确标注仅提供常见问题答案。
+
+39
+00:06:10,000 --> 00:06:25,000
+The order service checks the request key before calling either provider.
+订单服务在调用提供者之前先检查幂等键。
+
+40
+00:06:25,000 --> 00:06:37,000
+UserClient verifies the address. ProductClient reserves items by order ID.
+用户客户端校验地址，商品客户端按订单编号预留库存。
+
+41
+00:06:37,000 --> 00:06:49,000
+The product transaction locks stock rows and rejects insufficient quantities.
+商品事务锁定库存记录，库存不足时拒绝请求。
+
+42
+00:06:49,000 --> 00:07:00,000
+Recovery revisits interrupted reservations and retries pending releases.
+定时任务检查中断的预留记录并重试释放库存。
+
+43
+00:07:00,000 --> 00:07:11,000
+The gateway handles preflight before it verifies the bearer token.
+网关先处理预检请求，再验证令牌。
+
+44
+00:07:11,000 --> 00:07:20,000
+The block handler and fallback return errors without confirming an order.
+限流与降级处理返回错误，不会误报下单成功。
+
+45
+00:07:20,000 --> 00:07:30,000
+One PowerShell command builds the project and checks each service.
+一条 PowerShell 命令即可构建项目并检查各服务。
+
+46
+00:07:30,000 --> 00:07:41,000
+The tests cover the complete transaction, recovery and both interface languages.
+测试覆盖完整交易、故障恢复和两种界面语言。
+
+47
+00:07:41,000 --> 00:07:50,000
+Mohamed Amine Rostom directed the project. AI assisted implementation and testing.
+Mohamed Amine Rostom 确定项目方向，AI 辅助实现和测试。
+

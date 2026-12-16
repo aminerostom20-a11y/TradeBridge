@@ -4,6 +4,8 @@ mohamed amine rostom, 231091010
 
 TradeBridge is a bilingual office supply store. Customers can buy study supplies in English or Simplified Chinese. Store staff maintain the catalogue and dispatch paid orders. The assistant reads permitted records and cannot change them. Prices use CNY. The store simulates payments and shipping.
 
+[Watch the 7:50 project walkthrough](07_DEMONSTRATION/TradeBridge.mp4) · [Download the bilingual subtitles](07_DEMONSTRATION/TradeBridge.en-zh.srt)
+
 ## Storefront update · 15 December 2026
 
 Drag or swipe the featured photo, use the arrows, or let it advance automatically. Select the photo to open the product. The pause button remembers the setting on this browser. System reduced motion disables continuous effects by default. Move the pointer over a product for a closer look. The New arrivals page shows 16 additions. Saved items are stored separately for each account in this browser. Administrators can search Customers by name or ID and include benchmark accounts when needed.
@@ -106,7 +108,7 @@ Run smoke-check.ps1 in a second terminal once the storefront is ready. When capt
 
 ## Demonstration files
 
-The presentation is in 06_PRESENTATION and the captioned recording, timing script and bilingual subtitles are in 07_DEMONSTRATION. The recorded walkthrough reads the existing evidence logs. To repeat capture in a disposable copy, run the full suite on fresh demo data, use the local Chromium installation described above, then run `node front-end/record.mjs` from the repository root. The script reads the Nacos service list from the supplied evidence and uses Mina Chen’s empty demo cart. It creates two simulated orders and temporarily changes the project checkout limit. It writes new screenshots to .runtime/shots, the raw capture to .runtime/screen.webm and timing information to .runtime/cues.jsonl and .runtime/trim. The delivered MP4 adds bilingual captions, a separate successful draft response and a return to the homepage.
+The walkthrough follows Mina Chen through a purchase and cancellation. Jump to 02:30 for service controls, 04:49 for language and chat, or 06:10 for the code. The video has English and Simplified Chinese captions and no audio. The recorded walkthrough reads the existing evidence logs. To repeat capture in a disposable copy, run the full suite on fresh demo data, use the local Chromium installation described above, then run `node front-end/record.mjs` from the repository root. The script reads the Nacos service list from the supplied evidence and uses Mina Chen’s empty demo cart. It creates two simulated orders and temporarily changes the project checkout limit. It writes new screenshots to .runtime/shots, the raw capture to .runtime/screen.webm and timing information to .runtime/cues.jsonl and .runtime/trim. The delivered MP4 adds bilingual captions, a separate successful draft response and a return to the homepage.
 
 ## Troubleshooting
 
